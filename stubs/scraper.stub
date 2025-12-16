@@ -1,0 +1,24 @@
+<?php
+
+namespace {{namespace}};
+
+use Shammaa\LaravelSmartScraper\Scraper;
+
+class {{class}} extends Scraper
+{
+    /**
+     * Handle the scraping logic.
+     *
+     * @return array
+     */
+    protected function handle(): array
+    {
+        $crawler = $this->getCrawler();
+
+        return [
+            'title' => $crawler->filter('title')->text(''),
+            // Add your extraction logic here
+        ];
+    }
+}
+

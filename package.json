@@ -1,0 +1,12 @@
+{
+  "name": "laravel-smart-scraper",
+  "version": "1.0.0",
+  "description": "Node.js dependencies for Laravel Smart Scraper",
+  "private": true,
+  "dependencies": {
+    "puppeteer": "^21.0.0",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2"
+  }
+}
+

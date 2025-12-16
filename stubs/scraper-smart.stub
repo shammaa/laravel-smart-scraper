@@ -1,0 +1,50 @@
+<?php
+
+namespace {{namespace}};
+
+use Shammaa\LaravelSmartScraper\Scraper;
+
+class {{class}} extends Scraper
+{
+    /**
+     * Handle the scraping logic with smart selectors.
+     *
+     * @return array
+     */
+    protected function handle(): array
+    {
+        $smart = $this->smart();
+
+        return [
+            // Smart extraction - tries multiple selectors automatically
+            'title' => $smart->extract('title', [
+                'h1',
+                '.title',
+                '[itemprop="name"]',
+                'title',
+            ]),
+
+            'price' => $smart->extract('price', [
+                '.price',
+                '[itemprop="price"]',
+                '.amount',
+                '.cost',
+            ]),
+
+            'image' => $smart->extractAttribute('image', [
+                'img.main-image',
+                '.product-image img',
+                '[itemprop="image"]',
+                'img',
+            ], 'src'),
+
+            'description' => $smart->extract('description', [
+                '.description',
+                '[itemprop="description"]',
+                '.content',
+                'p',
+            ]),
+        ];
+    }
+}
+
